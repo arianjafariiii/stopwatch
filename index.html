@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Stopwatch</title>
+</head>
+<body>
+    <div class="container">
+        <h1 id="displayTime">00:00:00</h1>
+        <div class="button-container">
+            <img src="./images/stop.png" onclick="watchStop()">
+            <img src="./images/start.png" onclick="watchStart()">
+            <img src="./images/reset.png" onclick="watchReset()">
+        </div>
+    </div>
+    <script>
+        let[seconds, mins, hours] = [0, 0, 0];
+        let displayTime = document.getElementById("displayTime");
+        let timer = null;
+        const stopwatch = () => {
+            seconds ++;
+            if(seconds == 60){
+                seconds = 0;
+                minutes++;
+                if (minutes == 60 ) {
+                    hours++;
+                    minutes = 0;
+                }
+            }
+            let h = hours < 10 ? '0'+ hours: hours;
+            let m = mins < 10 ? '0'+ mins: mins;
+            let s = seconds < 10 ? '0'+ seconds: seconds;
+            displayTime.innerHTML = h + ":" + m + ":" + s
+        }
+        const watchStart = () => {
+            if(timer !== null){
+                clearInterval(timer);
+            }
+
+            timer = setInterval(stopwatch, 1000);
+        }
+
+        const watchStop = () => {
+            clearInterval(timer);
+        }
+        const watchReset = () => {
+            [seconds, minutes, hours] = [0, 0, 0];
+            displayTime.innerHTML = "00:00:00"
+        }
+    </script>
+</body>
+</html>
